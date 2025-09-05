@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nauman Zubair - Senior Product & Engineering Leader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)"
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                    serif: ["var(--font-serif)"],
+                    mono: ["var(--font-mono)"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(16 100% 60%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222.2 47.4% 11.2%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(210 40% 96%);
+            --accent-foreground: hsl(222.2 47.4% 11.2%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(16 100% 60%);
+            --radius: 0.75rem;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            scroll-behavior: smooth;
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, hsl(16 100% 60%), hsl(213 94% 68%));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .skill-tag {
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.15);
+        }
+
+        .project-card {
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .experience-card {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, hsl(16 100% 60%), hsl(213 94% 68%));
+            border-radius: 2px;
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .experience-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: hsl(16 100% 60%);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .floating-contact {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+    <!-- @COMPONENT: Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-xl font-bold gradient-text">Nauman Zubair</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-muted-foreground hover:text-foreground">Home</a>
+                    <a href="#about" class="nav-link text-muted-foreground hover:text-foreground">About</a>
+                    <a href="#skills" class="nav-link text-muted-foreground hover:text-foreground">Skills</a>
+                    <a href="#experience" class="nav-link text-muted-foreground hover:text-foreground">Experience</a>
+                    <a href="#projects" class="nav-link text-muted-foreground hover:text-foreground">Projects</a>
+                    <a href="#contact" class="nav-link text-muted-foreground hover:text-foreground">Contact</a>
+                </div>
+                <button class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: Hero Section -->
+    <section id="home" class="pt-20 pb-16 bg-gradient-to-br from-background to-secondary">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                <div class="flex-1 animate-fade-in-up">
+                    <div class="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-6">
+                        <i class="fas fa-code mr-2"></i>Senior Product & Engineering Leader
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-bold mb-6">
+                        <span class="gradient-text">Nauman</span><br>
+                        <span class="text-foreground">Zubair</span>
+                    </h1>
+                    <p class="text-xl text-muted-foreground mb-8 max-w-2xl leading-relaxed">
+                        13+ years driving AI-powered, cybersecurity, and mobile-first products. 
+                        Expert in product strategy, delivery excellence, and cross-functional leadership.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                            <i class="fas fa-download mr-2"></i>Download Resume
+                        </button>
+                        <button class="border border-border px-8 py-4 rounded-lg font-semibold hover:bg-accent transition-colors">
+                            <i class="fas fa-envelope mr-2"></i>Get In Touch
+                        </button>
+                    </div>
+                    <div class="flex space-x-6 mt-8">
+                        <a href="mailto:nauman.zubair@gmail.com" class="text-2xl text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="#" class="text-2xl text-muted-foreground hover:text-primary transition-colors" data-mock="true">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://be.net/naumanzubair" class="text-2xl text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-behance"></i>
+                        </a>
+                        <a href="#" class="text-2xl text-muted-foreground hover:text-primary transition-colors" data-mock="true">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="flex-1 flex justify-center lg:justify-end">
+                    <!-- Professional headshot with orange background from uploaded image -->
+                    <div class="relative">
+                        <div class="w-80 h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-8 border-white shadow-2xl">
+                            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD..." 
+                                 alt="Nauman Zubair - Professional headshot" 
+                                 class="w-full h-full object-cover"
+                                 data-mock-image="true"
+                                 data-implementation="Use the uploaded profile photo here" />
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-primary text-primary-foreground w-16 h-16 rounded-full flex items-center justify-center text-2xl shadow-lg">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: About Section -->
+    <section id="about" class="py-20 bg-card">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">About Me</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Passionate about building secure and impactful products scalable to millions of users
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-background p-8 rounded-xl border border-border hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-brain text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">AI & Innovation</h3>
+                    <p class="text-muted-foreground">
+                        Leading AI-powered products with LLM integration, GenAI development, 
+                        and intelligent automation solutions.
+                    </p>
+                </div>
+                
+                <div class="bg-background p-8 rounded-xl border border-border hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Cybersecurity</h3>
+                    <p class="text-muted-foreground">
+                        Expert in fraud detection, VPN technologies, DNS filtering, 
+                        and enterprise-grade security solutions.
+                    </p>
+                </div>
+                
+                <div class="bg-background p-8 rounded-xl border border-border hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Leadership</h3>
+                    <p class="text-muted-foreground">
+                        Leading cross-functional teams of 18+ engineers, driving delivery excellence 
+                        and strategic product outcomes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: About Section -->
+
+    <!-- @COMPONENT: Skills Section -->
+    <section id="skills" class="py-20 bg-background">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Core Skills</h2>
+                <p class="text-xl text-muted-foreground">
+                    Comprehensive expertise across product strategy, engineering, and leadership
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-primary flex items-center">
+                        <i class="fas fa-strategy mr-2"></i>
+                        Product & Strategy
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Product Roadmaps</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">KPI Ownership</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Market Research</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">A/B Testing</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Customer Journey</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-primary flex items-center">
+                        <i class="fas fa-robot mr-2"></i>
+                        AI/ML & Security
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">LLM Integration</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">GenAI Products</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">RAG Pipelines</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Fraud Detection</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">VPN/DNS</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-primary flex items-center">
+                        <i class="fas fa-cogs mr-2"></i>
+                        Delivery & Ops
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Scrum/Agile</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">CI/CD</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Jira</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Observability</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Release Optimization</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-primary flex items-center">
+                        <i class="fas fa-mobile-alt mr-2"></i>
+                        Platforms & Tech
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Mobile (iOS/Android)</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Kotlin Multiplatform</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">AWS/GCP/Azure</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Microservices</span>
+                        <span class="skill-tag px-3 py-2 bg-card border border-border rounded-lg text-sm hover:border-primary">Elasticsearch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Skills Section -->
+
+    <!-- @COMPONENT: Experience Section -->
+    <section id="experience" class="py-20 bg-card">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Professional Journey</h2>
+                <p class="text-xl text-muted-foreground">
+                    Over 13 years of progressive leadership and technical excellence
+                </p>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- Current Role -->
+                <div class="experience-card bg-background p-8 rounded-xl border border-border hover:shadow-lg">
+                    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">Product Leader (Apps) & Regional R&D Teams Manager</h3>
+                            <p class="text-primary font-medium mb-2">@ReasonLabs - Dubai</p>
+                            <p class="text-muted-foreground">Apr 2022 - Present</p>
+                        </div>
+                        <div class="mt-4 lg:mt-0">
+                            <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Current Role</span>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold mb-2 text-foreground">Key Achievements:</h4>
+                            <ul class="text-muted-foreground space-y-1">
+                                <li>• Scaled Mozo AI to millions of users with LLM integration</li>
+                                <li>• Launched AI-driven cybersecurity suite</li>
+                                <li>• Achieved ~35% faster releases, ~40% fewer bugs</li>
+                                <li>• Migrated to Kotlin Multiplatform (70% maintenance reduction)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2 text-foreground">Technologies:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">AI/ML</span>
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">Kotlin Multiplatform</span>
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">Cybersecurity</span>
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">VPN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CSMS Role -->
+                <div class="experience-card bg-background p-8 rounded-xl border border-border hover:shadow-lg">
+                    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">Product & Engineering Manager</h3>
+                            <p class="text-primary font-medium mb-2">@CSMS - Dubai</p>
+                            <p class="text-muted-foreground">Mar 2017 - Apr 2022 • 5 years</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold mb-2 text-foreground">Key Achievements:</h4>
+                            <ul class="text-muted-foreground space-y-1">
+                                <li>• Built big data analytics platform (8.2B+ records)</li>
+                                <li>• Led COVID19 DXB app: 6M+ downloads, 2.5M MAU</li>
+                                <li>• Shortlisted for Crown Prince Award</li>
+                                <li>• Managed 16+ engineers across multiple projects</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2 text-foreground">Technologies:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">Elasticsearch</span>
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">Kibana</span>
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">Big Data</span>
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">Mobile Apps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Alpha Squared Labs -->
+                <div class="experience-card bg-background p-8 rounded-xl border border-border hover:shadow-lg">
+                    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">Lead Mobile Apps & Games</h3>
+                            <p class="text-primary font-medium mb-2">@Alpha Squared Labs - Lahore, Pakistan</p>
+                            <p class="text-muted-foreground">Mar 2014 - Mar 2017 • 3 years</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold mb-2 text-foreground">Key Achievements:</h4>
+                            <ul class="text-muted-foreground space-y-1">
+                                <li>• Led team of 12, delivered 20+ apps and games</li>
+                                <li>• Contributed to startups that raised investments</li>
+                                <li>• Featured on "Idea Croron Ka" (Shark Tank)</li>
+                                <li>• Full-stack mobile development leadership</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2 text-foreground">Technologies:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">Mobile Development</span>
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">Game Development</span>
+                                <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">Team Leadership</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Experience Section -->
+
+    <!-- @COMPONENT: Projects Section -->
+    <section id="projects" class="py-20 bg-background">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Featured Projects</h2>
+                <p class="text-xl text-muted-foreground">
+                    Impactful solutions serving millions of users worldwide
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Mozo AI Project -->
+                <div class="project-card bg-card p-8 rounded-xl border border-border">
+                    <div class="w-16 h-16 bg-gradient-to-r from-primary to-blue-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Mozo AI - Identity Protection</h3>
+                    <p class="text-muted-foreground mb-6">
+                        LLM-powered identity protection suite with advanced scam detection and Siri-based AI assistant for millions of users.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">AI/ML</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">LLM</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">iOS</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Security</span>
+                    </div>
+                    <button class="text-primary hover:text-primary/80 font-medium">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                
+                <!-- Family Keeper Project -->
+                <div class="project-card bg-card p-8 rounded-xl border border-border">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-family text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Family Keeper - Parental Control</h3>
+                    <p class="text-muted-foreground mb-6">
+                        AI-driven parental monitoring solution with real-time location tracking, geofencing, and encrypted communications.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">AI</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Geofencing</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Mobile</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Encryption</span>
+                    </div>
+                    <button class="text-primary hover:text-primary/80 font-medium">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                
+                <!-- RAV VPN Project -->
+                <div class="project-card bg-card p-8 rounded-xl border border-border">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-globe text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">RAV VPN - Ultra Fast & Secure</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Scalable VPN application supporting global user bases with advanced encryption and optimized latency routing.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">VPN</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Networking</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Security</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Global Scale</span>
+                    </div>
+                    <button class="text-primary hover:text-primary/80 font-medium">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                
+                <!-- COVID19 DXB Project -->
+                <div class="project-card bg-card p-8 rounded-xl border border-border">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-heartbeat text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">COVID19 - DXB Smart Apps</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Award-winning healthcare platform with 6M+ downloads, real-time health passes, and video consultations.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Healthcare</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">6M+ Users</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Award Winner</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Real-time</span>
+                    </div>
+                    <button class="text-primary hover:text-primary/80 font-medium">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                
+                <!-- Esefni Project -->
+                <div class="project-card bg-card p-8 rounded-xl border border-border">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-orange-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-ambulance text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Esefni - Dubai Ambulance</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Mission-critical platform connecting certified volunteers and dispatchers for Dubai Corporation of Ambulance Services.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Emergency</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Critical Systems</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Government</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Real-time</span>
+                    </div>
+                    <button class="text-primary hover:text-primary/80 font-medium">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                
+                <!-- Fusion Command Project -->
+                <div class="project-card bg-card p-8 rounded-xl border border-border">
+                    <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Fusion Command & Control</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Big data analytics platform handling billions of records with Elasticsearch, delivering intelligence insights for enterprises.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Big Data</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Analytics</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Elasticsearch</span>
+                        <span class="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs">Enterprise</span>
+                    </div>
+                    <button class="text-primary hover:text-primary/80 font-medium">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Projects Section -->
+
+    <!-- @COMPONENT: Contact Section -->
+    <section id="contact" class="py-20 bg-card">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Let's Connect</h2>
+                <p class="text-xl text-muted-foreground">
+                    Ready to discuss your next innovative project or opportunity
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <div class="space-y-8">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-envelope text-xl text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Email</h3>
+                            <p class="text-muted-foreground">nauman.zubair@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-phone text-xl text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Phone</h3>
+                            <p class="text-muted-foreground">+971 58 206 3978</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-xl text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Location</h3>
+                            <p class="text-muted-foreground">Dubai, UAE</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h3 class="font-semibold">Social Links</h3>
+                        <div class="flex space-x-4">
+                            <a href="https://be.net/naumanzubair" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fab fa-behance"></i>
+                            </a>
+                            <a href="#" data-mock="true" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" data-mock="true" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" data-mock="true" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-background p-8 rounded-xl border border-border">
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Contact Section -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="py-8 bg-background border-t border-border">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-muted-foreground mb-4 md:mb-0">
+                    © 2024 Nauman Zubair. All rights reserved.
+                </div>
+                <div class="text-muted-foreground">
+                    Built with modern web technologies
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <!-- @COMPONENT: Floating Contact Button -->
+    <div class="fixed bottom-8 right-8 z-40">
+        <button class="floating-contact w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-primary hover:scale-110 transition-transform">
+            <i class="fas fa-comment-alt text-xl"></i>
+        </button>
+    </div>
+    <!-- @END_COMPONENT: Floating Contact Button -->
+
+    <script>
+    (function() {
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Active navigation link
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('text-primary');
+                }
+            });
+        });
+
+        // TODO: Implement form submission logic
+        // TODO: Add download resume functionality
+        // TODO: Implement mobile navigation toggle
+        // TODO: Add project detail modal/pages
+    })();
+    </script>
+</body>
+</html>
